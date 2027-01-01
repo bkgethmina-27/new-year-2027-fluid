@@ -85,6 +85,18 @@ h1{
   color:#ffffff!important;
   filter:drop-shadow(0 0 3px rgba(255,255,255,.55)) drop-shadow(0 0 18px rgba(210,235,255,.42))!important;
 }
+
+/* Final mobile-safe fix: render 2027 as solid near-white text, no clipped gradient */
+.hero h1{
+  color:#f8fbff!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#f8fbff!important;
+  text-shadow:0 0 2px #fff,0 0 12px rgba(255,255,255,.35),0 0 28px rgba(190,225,255,.3)!important;
+  filter:none!important;
+  opacity:1!important;
+}
 </style>
 </head>
 <body>
@@ -100,5 +112,6 @@ h1{
 <script src="./script.js"></script>
 </body>
 </html>
+
 
 
