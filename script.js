@@ -99,10 +99,10 @@ const { gl, ext } = getWebGLContext(canvas);
 if (isMobile()) {
     config.DYE_RESOLUTION = 512;
 
-    // Mobile display tuning: keep fluid colours rich and reduce white bloom.
-    config.BLOOM_INTENSITY = 0.32;
-    config.BLOOM_THRESHOLD = 0.78;
-    config.SUNRAYS_WEIGHT = 0.65;
+    // Mobile display tuning: reduce additive highlights so fluid colours stay saturated across LCD and OLED screens.
+    config.BLOOM_INTENSITY = 0.14;
+    config.BLOOM_THRESHOLD = 0.90;
+    config.SUNRAYS_WEIGHT = 0.38;
 }
 if (!ext.supportLinearFiltering) {
     config.DYE_RESOLUTION = 512;
@@ -1592,9 +1592,9 @@ function correctDeltaY (delta) {
 
 function generateColor () {
     let c = HSVtoRGB(Math.random(), 1.0, 1.0);
-    c.r *= 0.15;
-    c.g *= 0.15;
-    c.b *= 0.15;
+    c.r *= 0.15 * (isMobile() ? 0.78 : 1.0);
+    c.g *= 0.15 * (isMobile() ? 0.78 : 1.0);
+    c.b *= 0.15 * (isMobile() ? 0.78 : 1.0);
     return c;
 }
 
@@ -1764,4 +1764,5 @@ window.addEventListener('pointerup', () => {
     }
     secretPointerPath = [];
 });
+
 
