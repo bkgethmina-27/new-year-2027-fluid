@@ -57,6 +57,24 @@ h1 span{display:block;font-size:.34em;letter-spacing:.38em;margin-top:22px;margi
   h1 span{font-size:.22em;letter-spacing:.08em}
   .tagline{font-size:14px}
 }
+
+/* Make the 2027 hero title unmistakably bright on OLED/mobile screens */
+h1{
+  color:#fff7df;
+  background-image:linear-gradient(115deg,#fff4c9 0%,#ffbd35 27%,#fffdf5 49%,#35d9ff 73%,#d6aaff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.28)) drop-shadow(0 0 24px rgba(88,205,255,.48));
+}
+h1 span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff;
+  text-shadow:0 2px 3px #000,0 0 18px rgba(156,236,255,.9),0 0 34px rgba(156,236,255,.4);
+}
+@media(max-width:600px){
+  h1{filter:drop-shadow(0 0 7px rgba(255,255,255,.38)) drop-shadow(0 0 30px rgba(88,205,255,.58))}
+}
 </style>
 </head>
 <body>
@@ -72,3 +90,4 @@ h1 span{display:block;font-size:.34em;letter-spacing:.38em;margin-top:22px;margi
 <script src="./script.js"></script>
 </body>
 </html>
+
