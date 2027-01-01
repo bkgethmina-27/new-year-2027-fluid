@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#050713">
-<title>2027 — A New Flow</title>
+<title>2027 â€” A New Flow</title>
 <meta name="description" content="An interactive New Year 2027 fluid experience. Move your pointer and paint the night with colour.">
 <script src="dat.gui.min.js"></script>
 <style>
@@ -28,6 +28,35 @@ h1 span{display:block;font-size:.34em;letter-spacing:.38em;margin-top:22px;margi
 @media(max-width:600px){.corner{top:17px;left:17px}.tagline{max-width:280px;line-height:1.6}.hint{bottom:20px;font-size:9px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 .dg{z-index:8!important}
+
+/* Accessibility: stronger text contrast across displays */
+.eyebrow{color:#b9f2ff;text-shadow:0 1px 3px #000,0 0 16px #55cfff99}
+.tagline{color:#f4f5ff;font-weight:400;text-shadow:0 2px 8px #000,0 0 3px #000}
+.hint{color:#f0f2ff;font-weight:600;text-shadow:0 2px 6px #000,0 0 3px #000}
+.hint b{color:#ffe3a6;text-shadow:0 1px 5px #000}
+.corner{color:#f0f4ff;font-weight:600;text-shadow:0 2px 5px #000,0 0 3px #000}
+.dg,.dg *{color:#f7f8ff}
+.dg .title{color:#fff!important}
+.dg .property-name{color:#f4f6ff!important}
+.dg .close-button{color:#fff!important}
+@media(max-width:600px){
+  .hero{padding:18px}
+  .eyebrow{max-width:92vw;font-size:11px;line-height:1.7;letter-spacing:.18em;margin-bottom:14px}
+  h1{font-size:clamp(58px,17vw,100px);letter-spacing:-.065em}
+  h1 span{font-size:.25em;letter-spacing:.12em;margin-top:18px;margin-left:.12em;white-space:nowrap}
+  .tagline{max-width:88vw;font-size:15px;line-height:1.65;letter-spacing:.045em;margin-top:26px}
+  .hint{width:calc(100% - 28px);left:14px;transform:none;bottom:14px;white-space:normal;text-align:center;font-size:10px;line-height:1.7;letter-spacing:.08em}
+  .corner{top:14px;left:14px;right:14px;font-size:10px;line-height:1.6;letter-spacing:.12em}
+  .dg{max-width:52vw!important;max-height:58vh;overflow-y:auto;overflow-x:hidden}
+  .dg .cr{min-height:28px}
+  .dg .property-name{font-size:11px}
+}
+@media(max-width:380px){
+  .eyebrow{font-size:10px;letter-spacing:.12em}
+  h1{font-size:58px}
+  h1 span{font-size:.22em;letter-spacing:.08em}
+  .tagline{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -35,11 +64,11 @@ h1 span{display:block;font-size:.34em;letter-spacing:.38em;margin-top:22px;margi
 <div class="veil"></div><div class="stars"></div>
 <div class="corner">A little wonder for a new beginning</div>
 <main class="hero" aria-label="Happy New Year 2027">
-<div class="eyebrow">New chapter · New energy · New possibilities</div>
+<div class="eyebrow">New chapter Â· New energy Â· New possibilities</div>
 <h1>2027<span>HAPPY NEW YEAR</span></h1>
 <div class="tagline">Let your ideas flow into something extraordinary.</div>
 </main>
-<div class="hint">Move your pointer <b>·</b> Make waves <b>·</b> Paint your own beginning</div>
+<div class="hint">Move your pointer <b>Â·</b> Make waves <b>Â·</b> Paint your own beginning</div>
 <script src="./script.js"></script>
 </body>
 </html>
