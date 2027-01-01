@@ -98,6 +98,11 @@ const { gl, ext } = getWebGLContext(canvas);
 
 if (isMobile()) {
     config.DYE_RESOLUTION = 512;
+
+    // Mobile display tuning: keep fluid colours rich and reduce white bloom.
+    config.BLOOM_INTENSITY = 0.32;
+    config.BLOOM_THRESHOLD = 0.78;
+    config.SUNRAYS_WEIGHT = 0.65;
 }
 if (!ext.supportLinearFiltering) {
     config.DYE_RESOLUTION = 512;
@@ -1759,3 +1764,4 @@ window.addEventListener('pointerup', () => {
     }
     secretPointerPath = [];
 });
+
