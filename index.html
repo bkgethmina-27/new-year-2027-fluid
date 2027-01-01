@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050713">
+<title>2027 — A New Flow</title>
+<meta name="description" content="An interactive New Year 2027 fluid experience. Move your pointer and paint the night with colour.">
+<script src="dat.gui.min.js"></script>
+<style>
+:root{--gold:#ffd889;--ice:#9cecff;--white:#f8f6ff}
+*{box-sizing:border-box;user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050d;font-family:Inter,Segoe UI,Arial,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,rgba(2,4,15,.22) 72%,rgba(2,4,15,.56) 100%);z-index:1}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.65;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#ffe2a6 98%,transparent),radial-gradient(2px 2px at 68% 76%,#b5eaff 98%,transparent),radial-gradient(1px 1px at 32% 68%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 91% 54%,#ffe2a6 98%,transparent),radial-gradient(1px 1px at 48% 12%,#fff 98%,transparent);animation:twinkle 5s ease-in-out infinite alternate}
+.hero{position:fixed;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.eyebrow{font-size:clamp(10px,1.2vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--ice);text-shadow:0 0 18px #55cfff88;margin-bottom:18px}
+h1{margin:0;font-size:clamp(64px,15vw,190px);line-height:.86;font-weight:900;letter-spacing:-.075em;color:transparent;background:linear-gradient(120deg,#fff7df 5%,#ffd17a 35%,#fff 52%,#8de7ff 75%,#c4a8ff 100%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 22px #6ddcff44);animation:arrive 1.5s cubic-bezier(.2,.8,.2,1) both}
+h1 span{display:block;font-size:.34em;letter-spacing:.38em;margin-top:22px;margin-left:.38em;color:#fff;text-shadow:0 0 24px #9cecffaa}
+.tagline{margin-top:34px;color:#e6e8f5;font-size:clamp(13px,1.6vw,19px);letter-spacing:.12em;font-weight:300;text-shadow:0 2px 12px #000}
+.hint{position:fixed;z-index:4;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#d5d9ebaa;font-size:11px;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.hint b{color:var(--gold);font-weight:600}
+.corner{position:fixed;z-index:4;top:24px;left:28px;color:#dce7ff99;font-size:10px;letter-spacing:.22em;text-transform:uppercase;pointer-events:none}
+.corner:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9cecff;box-shadow:0 0 12px #9cecff;margin-right:10px}
+@keyframes twinkle{from{opacity:.32;transform:scale(1)}to{opacity:.8;transform:scale(1.015)}}
+@keyframes arrive{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.corner{top:17px;left:17px}.tagline{max-width:280px;line-height:1.6}.hint{bottom:20px;font-size:9px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+.dg{z-index:8!important}
+</style>
+</head>
+<body>
+<canvas></canvas>
+<div class="veil"></div><div class="stars"></div>
+<div class="corner">A little wonder for a new beginning</div>
+<main class="hero" aria-label="Happy New Year 2027">
+<div class="eyebrow">New chapter · New energy · New possibilities</div>
+<h1>2027<span>HAPPY NEW YEAR</span></h1>
+<div class="tagline">Let your ideas flow into something extraordinary.</div>
+</main>
+<div class="hint">Move your pointer <b>·</b> Make waves <b>·</b> Paint your own beginning</div>
+<script src="./script.js"></script>
+</body>
+</html>
